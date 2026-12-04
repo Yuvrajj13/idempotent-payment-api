@@ -39,6 +39,20 @@ An idempotent payment API that prevents double payments from client retries and 
 >   docker compose down -v
 >   ```
 
+## Screenshots
+
+### 1. First payment succeeds
+![First payment](docs/screenshots/01-first-payment-200.png)
+
+### 2. Retry with the same Idempotency-Key returns the same transaction
+![Retry](docs/screenshots/02-same-key-retry-same-transaction-id.png)
+
+### 3. A different key on a completed session is rejected (409)
+![Conflict](docs/screenshots/03-new-key-409-already-completed.png)
+
+### 4. Invalid session returns 404
+![Not found](docs/screenshots/04-invalid-session-404.png)
+
 ## API
 
 ### 1. Create a Payment Session
