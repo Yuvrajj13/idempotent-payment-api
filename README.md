@@ -123,18 +123,6 @@ flowchart TD
     J -- Committed --> N["Write response to Redis (10m TTL)"] --> O["Release lock (Lua)"] --> F
 ```
 
-## What Changed
-
-- Externalized PostgreSQL and Redis settings in `application.properties` via environment variables with localhost defaults, added `.env.example`, and ignored `.env`, `target/`, `.idea/`, and `*.log` in `.gitignore`.
-- Added Docker setup: multi-stage `Dockerfile` (Maven + JRE 17), `docker-compose.yml` (`postgres:16-alpine` with `pg_isready` healthcheck, `redis:7-alpine` with `redis-cli ping` healthcheck, app memory limits), and `init.sql`.
-- Switched `PaymentController` to `processPaymentWithLockNPollMech` and removed unused legacy methods and `System.out.println` statements.
-- Fixed lock/commit/cache ordering by moving DB work into a separate `@Transactional` bean (`PaymentTxService`), committing before writing to Redis and releasing the lock in `finally`.
-- Updated `RedisLockService.releaseLock` to verify owner id atomically with a Redis Lua script.
-- Replaced the controller's try/catch wrapper with custom exceptions (`BadPaymentRequestException`, `SessionNotFoundException`, `PaymentConflictException`) and `GlobalExceptionHandler` (`@RestControllerAdvice`) returning `400`, `404`, and `409`.
-- Switched `Payment.amount` and `PaymentRequest.amount` from `Double` to `BigDecimal` and added request/header validation.
-- Upgraded `pom.xml` to Spring Boot `2.7.18` and Java `17`.
-- Added `PaymentConcurrencyIntegrationTest` (JUnit 5 + `ExecutorService` + `CountDownLatch`).
-
 ## Tests
 
 The integration tests run real HTTP calls (`TestRestTemplate`) against live PostgreSQL and Redis from Docker Compose.
