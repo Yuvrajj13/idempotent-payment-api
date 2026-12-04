@@ -158,4 +158,4 @@ Latest verified run:
 
 If the application crashes after `PaymentTxService.executePayment` commits to PostgreSQL but before the response is written to Redis, a subsequent retry with the same `Idempotency-Key` will see the session as `COMPLETED` and receive `409 Conflict` instead of the original `200 OK` response. Persisting the idempotency key and response payload in PostgreSQL within the same database transaction would eliminate this gap.
 
-Based on nakulmitra/idempotency-design.
+
